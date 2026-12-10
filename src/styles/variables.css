@@ -1,0 +1,10 @@
+:root {
+  --rs-red: #EC102C;
+  --rs-red-hover: #C80D25;
+  --rs-red-active: #A80A1E;
+  --rs-charcoal: #374049;
+  --rs-charcoal-dark: #23292F;
+  --rs-white: #FFFFFF;
+  --rs-black: #111111;
+  --rs-border: #E5E7EB;
+}
