@@ -93,7 +93,7 @@ export default function CTASection() {
       id="get-quote"
       ref={sectionRef}
       aria-labelledby="cta-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-royal-red py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1540px] px-4 sm:px-6 lg:px-6 xl:px-8">
         <div className="relative mx-auto max-w-[1160px] bg-white border border-[#DFE3E8] border-t-[4px] border-t-royal-red rounded-[4px] px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20 text-center shadow-[0_14px_34px_-18px_rgba(37,42,48,0.12)]">

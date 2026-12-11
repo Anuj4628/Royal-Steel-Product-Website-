@@ -1,6 +1,6 @@
 import adaniLogo from '../assets/client/adani.svg';
 import adityaBirlaLogo from '../assets/client/aditya_birla.webp';
-import bhushanPowerLogo from '../assets/client/bhushan_power.svg';
+import bhushanPowerLogo from '../assets/client/bhushan_power.webp';
 import godrejLogo from '../assets/client/godrej.svg';
 import haldiaPetroLogo from '../assets/client/haldia_petrochemicals.svg';
 import hpclLogo from '../assets/client/hindustan_petroleum.svg';

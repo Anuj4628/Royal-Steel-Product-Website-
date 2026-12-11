@@ -120,7 +120,7 @@ export default function ClientsSection() {
           </p>
         </div>
 
-        {/* 12 Client Logo Cards Grid (pure white cards for optimal logo contrast) */}
+        {/* 12 Client Logo Cards Grid (same compact card size, significantly larger logos) */}
         <div
           data-clients-grid
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"
@@ -129,18 +129,18 @@ export default function ClientsSection() {
             <div
               key={client.id}
               data-client-card
-              className="group flex flex-col items-center justify-between bg-white border border-white/20 rounded-[4px] p-5 min-h-[146px] transition-all duration-200 hover:-translate-y-0.5 hover:border-royal-red"
+              className="group flex flex-col items-center justify-between bg-white border border-white/20 rounded-[4px] px-3 pt-2.5 pb-2.5 min-h-[146px] transition-all duration-200 hover:-translate-y-0.5 hover:border-royal-red"
             >
-              <div className="flex flex-1 w-full items-center justify-center py-2">
+              <div className="flex flex-1 w-full h-[88px] items-center justify-center">
                 <img
                   src={client.logo}
                   alt={`${client.name} logo`}
                   loading="lazy"
                   decoding="async"
-                  className="max-h-[54px] max-w-[140px] w-auto h-auto object-contain select-none"
+                  className="max-h-[84px] max-w-[185px] w-auto h-auto object-contain select-none"
                 />
               </div>
-              <span className="mt-3 pt-2.5 w-full border-t border-[#ECEFF3] text-center font-body text-[11.5px] font-semibold tracking-[0.04em] uppercase text-royal-charcoal group-hover:text-royal-red transition-colors duration-150">
+              <span className="mt-1.5 pt-2 w-full border-t border-[#ECEFF3] text-center font-body text-[11px] font-semibold tracking-[0.04em] uppercase text-royal-charcoal group-hover:text-royal-red transition-colors duration-150">
                 {client.name}
               </span>
             </div>

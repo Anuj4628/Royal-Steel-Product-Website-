@@ -84,6 +84,25 @@ export default function Footer() {
                 {COMPANY_INFO.tagline}
               </span>
             </div>
+
+            <div className="mt-5">
+              <a
+                href={COMPANY_INFO.catalogue.href}
+                download={COMPANY_INFO.catalogue.fileName}
+                className="inline-flex items-center gap-2 rounded-[4px] bg-royal-red px-4 py-2.5 font-nav text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-royal-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4 shrink-0">
+                  <path
+                    d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M3 13H13"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>{COMPANY_INFO.catalogue.label} (PDF)</span>
+              </a>
+            </div>
           </div>
 
           {/* COLUMN 2: Quick Links */}
@@ -118,7 +137,7 @@ export default function Footer() {
               {PRODUCTS.map((product) => (
                 <li key={product.id}>
                   <a
-                    href="#product"
+                    href={product.href}
                     className="inline-flex items-center gap-2 font-body text-[14.5px] font-medium text-[#C5CCD4] transition-colors duration-150 hover:text-white group"
                   >
                     <span
@@ -205,6 +224,15 @@ export default function Footer() {
                   </address>
                 </a>
               </div>
+
+              <div>
+                <span className="block font-body text-[11px] font-semibold tracking-[0.12em] uppercase text-royal-red mb-1">
+                  BRANCH OFFICE — {COMPANY_INFO.branch.name.toUpperCase()}
+                </span>
+                <p className="leading-[1.65] text-white/85">
+                  {COMPANY_INFO.branch.address}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -216,6 +244,18 @@ export default function Footer() {
           <p>
             Copyright &copy; 2026{' '}
             <span className="font-semibold text-white">Royal Steel</span>. All Rights Reserved.
+          </p>
+
+          <p className="text-center">
+            SEO and Design by{' '}
+            <a
+              href="https://sunmargindia.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white hover:text-royal-red transition-colors duration-150 focus-visible:outline-none focus-visible:underline"
+            >
+              SUNMARG INDIA
+            </a>
           </p>
 
           <a

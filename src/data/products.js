@@ -1,11 +1,14 @@
 import pipesAndTubesImg from '../assets/our product images/pipes and tubes.webp';
 import pipesAndTubesCardImg from '../assets/our product images/pipes-and-tubes-card.webp';
 import flangesImg from '../assets/our product images/flanges.webp';
+import heroFlangesImg from '../assets/our product images/hero-flanges.webp';
 import fastenersImg from '../assets/our product images/fasteners.webp';
+import heroFastenersImg from '../assets/our product images/hero-fasteners.webp';
 import buttweldFittingsImg from '../assets/our product images/butt weld fittings.webp';
 import buttweldFittingsCardImg from '../assets/our product images/buttweld-fittings-card.webp';
 import sheetsAndPlatesImg from '../assets/our product images/sheet and plates.webp';
 import rodsAndBarsCardImg from '../assets/our product images/rods-and-bars-card.webp';
+import { getProductCategorySeoUrl } from '../utils/seoRoutes';
 
 export const HERO_SLIDES = [
   {
@@ -34,9 +37,9 @@ export const HERO_SLIDES = [
     headingLine2: 'STEEL FLANGES',
     description:
       'Precision-engineered flanges designed for reliable connections across demanding industrial systems.',
-    image: flangesImg,
+    image: heroFlangesImg,
     imageAlt:
-      'Assorted industrial steel weld neck, slip-on, blind, and threaded flanges arranged on stainless surface',
+      'Comprehensive lineup of precision stainless steel weld neck, slip-on, blind, and raised-face industrial flanges',
     specTag: 'WELD NECK · BLIND · SLIP-ON · ANSI / DIN',
     gradesTag: 'Class 150 to 2500 · Forged Precision',
     primaryCta: { label: 'Explore Products', href: '#product' },
@@ -51,9 +54,9 @@ export const HERO_SLIDES = [
     headingLine2: 'FASTENERS',
     description:
       'Reliable fastening solutions manufactured for strength, precision and demanding applications.',
-    image: fastenersImg,
+    image: heroFastenersImg,
     imageAlt:
-      'Industrial stainless steel hex bolts, threaded studs, nuts, socket cap screws, and washers',
+      'Industrial stainless steel A4-70 hex bolts, threaded studs, heavy hex nuts, socket cap screws, and washers',
     specTag: 'HEX BOLTS · STUDS · NUTS · WASHERS',
     gradesTag: 'High Tensile · Corrosion-Resistant Alloys',
     primaryCta: { label: 'Explore Products', href: '#product' },
@@ -89,7 +92,7 @@ export const PRODUCTS = [
     specs: 'SS 304/316L · Carbon & Alloy Steel · ASTM A312 / A213',
     image: pipesAndTubesCardImg,
     imageAlt: 'Bundled stainless steel seamless and welded industrial pipes stacked in warehouse',
-    href: '#get-quote',
+    href: getProductCategorySeoUrl('pipes-and-tubes'),
   },
   {
     id: 'flanges',
@@ -101,7 +104,7 @@ export const PRODUCTS = [
     specs: 'ASME B16.5 / DIN / EN · Class 150 to 2500',
     image: flangesImg,
     imageAlt: 'Precision machined industrial steel flanges in multiple sizes and facings',
-    href: '#get-quote',
+    href: getProductCategorySeoUrl('flanges'),
   },
   {
     id: 'fasteners',
@@ -113,7 +116,7 @@ export const PRODUCTS = [
     specs: 'ASTM A193 / A194 · SS, Duplex & Nickel Alloys',
     image: fastenersImg,
     imageAlt: 'Industrial stainless steel bolts, threaded studs, nuts, and washers',
-    href: '#get-quote',
+    href: getProductCategorySeoUrl('fasteners'),
   },
   {
     id: 'sheets-and-plates',
@@ -125,7 +128,7 @@ export const PRODUCTS = [
     specs: 'ASTM A240 · 2B, BA, No.1 & Chequered Finishes',
     image: sheetsAndPlatesImg,
     imageAlt: 'Stacked stainless steel sheets, heavy plates, and chequered diamond plates',
-    href: '#get-quote',
+    href: getProductCategorySeoUrl('sheets-and-plates'),
   },
   {
     id: 'buttweld-fittings',
@@ -137,7 +140,7 @@ export const PRODUCTS = [
     specs: 'ASME B16.9 / MSS SP-43 · Sch 10S to XXS',
     image: buttweldFittingsCardImg,
     imageAlt: 'Stainless steel SS 304 buttweld elbow, equal tee, reducer, stub end, and pipe cap',
-    href: '#get-quote',
+    href: getProductCategorySeoUrl('buttweld-fittings'),
   },
   {
     id: 'rods-and-bars',
@@ -149,6 +152,6 @@ export const PRODUCTS = [
     specs: 'ASTM A276 / A479 · Round, Hex, Square & Flat',
     image: rodsAndBarsCardImg,
     imageAlt: 'Stacked stainless steel round bright bars and rods with precision cut ends',
-    href: '#get-quote',
+    href: getProductCategorySeoUrl('rods-and-bars'),
   },
 ];

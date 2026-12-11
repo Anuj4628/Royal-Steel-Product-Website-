@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { HERO_SLIDES } from '../../data/products';
+import { COMPANY_INFO } from '../../data/company';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const AUTOPLAY_SECONDS = 4;
@@ -411,6 +412,24 @@ export default function HeroSection() {
                 className="inline-flex items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-royal-charcoal-dark bg-white px-6 sm:px-7 py-3.5 font-body text-[15.5px] sm:text-[16.5px] font-semibold tracking-[0.01em] text-royal-charcoal-dark transition-colors duration-200 hover:bg-royal-charcoal-dark hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-charcoal-dark focus-visible:ring-offset-2"
               >
                 <span>{activeSlide.secondaryCta.label}</span>
+              </a>
+
+              <a
+                data-hero-cta
+                href={COMPANY_INFO.catalogue.href}
+                download={COMPANY_INFO.catalogue.fileName}
+                className="inline-flex items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-royal-red/40 bg-[#FFF5F6] px-5 sm:px-6 py-3.5 font-body text-[15.5px] sm:text-[16.5px] font-semibold tracking-[0.01em] text-royal-red transition-colors duration-200 hover:bg-royal-red hover:text-white hover:border-royal-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-red focus-visible:ring-offset-2"
+              >
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-4 w-4 shrink-0">
+                  <path
+                    d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M3 13H13"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>{COMPANY_INFO.catalogue.label}</span>
               </a>
             </div>
           </div>

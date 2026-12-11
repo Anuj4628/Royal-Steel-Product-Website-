@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { PRODUCTS } from '../../data/products';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { getGsapWithScrollTrigger } from '../../utils/gsapConfig';
+import { navigateTo } from '../../utils/router';
 
 /**
  * Our Products section on a pure white background with a centered introduction
@@ -213,6 +214,10 @@ export default function ProductsSection() {
                 <div className="mt-auto pt-5">
                   <a
                     href={product.href}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateTo(product.href);
+                    }}
                     className="inline-flex w-full items-center justify-between rounded-[4px] bg-white border-l-[4px] border-l-royal-black px-4 py-3 font-body text-[14px] font-bold tracking-[0.02em] uppercase text-royal-black transition-all duration-200 group-hover:bg-royal-black group-hover:text-white group-hover:border-l-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-royal-red"
                   >
                     <span>Explore Products</span>
