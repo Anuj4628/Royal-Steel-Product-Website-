@@ -308,24 +308,24 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* SECTION 2: CONTACT DETAILS CARDS (CENTERED 3x2 GRID) */}
+      {/* SECTION 2: CONTACT DETAILS CARDS (CENTERED 3x2 GRID ON ROYAL RED) */}
       <section
         id="contact-details"
         aria-labelledby="contact-details-heading"
-        className="w-full bg-[#F8FAFC] py-14 sm:py-16 lg:py-20 border-b border-[#E6EAEF]"
+        className="w-full bg-[#E31837] py-14 sm:py-16 lg:py-20 border-b border-[#B90B21]"
       >
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <p className="font-nav text-[11.5px] font-bold uppercase tracking-[0.18em] text-[#E31837]">
+            <p className="font-nav text-[11.5px] font-bold uppercase tracking-[0.18em] text-white/85">
               DIRECT CHANNELS &amp; OFFICES
             </p>
             <h2
               id="contact-details-heading"
-              className="mt-2 font-display text-[32px] sm:text-[40px] lg:text-[44px] font-extrabold uppercase tracking-[0.01em] text-royal-black"
+              className="mt-2 font-display text-[32px] sm:text-[40px] lg:text-[44px] font-extrabold uppercase tracking-[0.01em] text-white"
             >
               Connect With Our Team
             </h2>
-            <p className="mt-2.5 font-body text-[15px] sm:text-[15.5px] text-[#555E68]">
+            <p className="mt-2.5 font-body text-[15px] sm:text-[15.5px] text-white/90">
               Get in touch with Royal Steel for product inquiries, quotations, branch details, or
               download our company catalogue.
             </p>
@@ -346,15 +346,15 @@ export default function ContactPage() {
                   />
                 </svg>
               </span>
-              <h3 className="mt-5 font-body text-[18px] font-bold text-royal-black">
+              <h3 className="mt-5 font-body text-[19px] font-bold text-[#111111]">
                 Call Us
               </h3>
-              <p className="mt-1 font-body text-[14px] text-[#646D78]">
+              <p className="mt-1.5 font-body text-[15px] font-semibold text-[#23292F]">
                 {COMPANY_INFO.contactPerson} · Primary Contact
               </p>
               <a
                 href={COMPANY_INFO.phones[0].href}
-                className="mt-3 font-body text-[15.5px] font-semibold text-royal-black transition-colors hover:text-[#E31837] break-words"
+                className="mt-2.5 font-body text-[16px] font-bold text-[#E31837] transition-colors hover:text-[#111111] break-words"
               >
                 {COMPANY_INFO.phones[0].label}
               </a>
@@ -382,15 +382,15 @@ export default function ContactPage() {
                   />
                 </svg>
               </span>
-              <h3 className="mt-5 font-body text-[18px] font-bold text-royal-black">
+              <h3 className="mt-5 font-body text-[19px] font-bold text-[#111111]">
                 Email Us
               </h3>
-              <p className="mt-1 font-body text-[14px] text-[#646D78]">
+              <p className="mt-1.5 font-body text-[15px] font-semibold text-[#23292F]">
                 Quotations &amp; Business RFQs
               </p>
               <a
                 href={COMPANY_INFO.emails[0].href}
-                className="mt-3 font-body text-[15px] font-semibold text-royal-black transition-colors hover:text-[#E31837] break-all"
+                className="mt-2.5 font-body text-[15.5px] font-bold text-[#E31837] transition-colors hover:text-[#111111] break-all"
               >
                 {COMPANY_INFO.emails[0].label}
               </a>
@@ -409,17 +409,17 @@ export default function ContactPage() {
                   />
                 </svg>
               </span>
-              <h3 className="mt-5 font-body text-[18px] font-bold text-royal-black">
+              <h3 className="mt-5 font-body text-[19px] font-bold text-[#111111]">
                 WhatsApp Support
               </h3>
-              <p className="mt-1 font-body text-[14px] text-[#646D78]">
+              <p className="mt-1.5 font-body text-[15px] font-semibold text-[#23292F]">
                 Direct Stock &amp; Grade Chat
               </p>
               <a
                 href={COMPANY_INFO.whatsapp.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 font-body text-[15.5px] font-semibold text-royal-black transition-colors hover:text-[#E31837] break-words"
+                className="mt-2.5 font-body text-[16px] font-bold text-[#E31837] transition-colors hover:text-[#111111] break-words"
               >
                 {COMPANY_INFO.whatsapp.label}
               </a>
@@ -439,17 +439,17 @@ export default function ContactPage() {
                   <circle cx="12" cy="9.5" r="2.2" stroke="currentColor" strokeWidth="1.9" />
                 </svg>
               </span>
-              <h3 className="mt-5 font-body text-[18px] font-bold text-royal-black">
+              <h3 className="mt-5 font-body text-[19px] font-bold text-[#111111]">
                 Main Office — Mumbai
               </h3>
-              <p className="mt-1.5 font-body text-[13.5px] leading-[1.6] text-[#555E68] break-words">
+              <p className="mt-2 font-body text-[14px] font-medium leading-[1.65] text-[#23292F] break-words">
                 {COMPANY_INFO.address.full}
               </p>
               <a
                 href={COMPANY_INFO.address.mapsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 font-nav text-[12px] font-semibold uppercase tracking-[0.06em] text-[#E31837] hover:underline"
+                className="mt-3 font-nav text-[12.5px] font-bold uppercase tracking-[0.06em] text-[#E31837] hover:underline"
               >
                 Open in Google Maps →
               </a>
@@ -468,13 +468,13 @@ export default function ContactPage() {
                   />
                 </svg>
               </span>
-              <h3 className="mt-5 font-body text-[18px] font-bold text-royal-black">
+              <h3 className="mt-5 font-body text-[19px] font-bold text-[#111111]">
                 Branch Office
               </h3>
-              <p className="mt-1 font-body text-[14px] font-semibold text-[#E31837]">
+              <p className="mt-1.5 font-body text-[15px] font-bold text-[#E31837]">
                 {COMPANY_INFO.branch.name}
               </p>
-              <p className="mt-1.5 font-body text-[13.5px] leading-[1.6] text-[#555E68] break-words">
+              <p className="mt-1.5 font-body text-[14px] font-medium leading-[1.65] text-[#23292F] break-words">
                 {COMPANY_INFO.branch.address}
               </p>
             </article>
@@ -499,10 +499,10 @@ export default function ContactPage() {
                   />
                 </svg>
               </span>
-              <h3 className="mt-5 font-body text-[18px] font-bold text-royal-black">
+              <h3 className="mt-5 font-body text-[19px] font-bold text-[#111111]">
                 Product Catalogue
               </h3>
-              <p className="mt-1 font-body text-[14px] text-[#646D78]">
+              <p className="mt-1.5 font-body text-[15px] font-semibold text-[#23292F]">
                 Royal Steel Company Brochure (PDF)
               </p>
               <a
