@@ -322,7 +322,7 @@ export default function App() {
   }, [route]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-royal-black">
+    <div className="min-h-screen flex flex-col bg-white text-royal-black overflow-x-clip">
       <Navbar />
       <div className="flex-1">
         {route.page === 'about' ? (

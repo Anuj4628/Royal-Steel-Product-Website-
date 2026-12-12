@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import royalSteelLogo from '../../assets/logos/royal-steel-logo.jpg';
+import { COMPANY_INFO } from '../../data/company';
 import {
   CERTIFICATE_DROPDOWN_ITEMS,
   MATERIAL_DROPDOWN_ITEMS,
@@ -30,6 +31,43 @@ function ChevronDownIcon({ className = '' }) {
         d="M4 6L8 10L12 6"
         stroke="currentColor"
         strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function MailIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={className}>
+      <rect
+        x="2.5"
+        y="4.5"
+        width="15"
+        height="11"
+        rx="1.75"
+        stroke="currentColor"
+        strokeWidth="1.65"
+      />
+      <path
+        d="M3 5.5L10 10.75L17 5.5"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function PhoneIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="M4.2 3.5H7.2L8.7 7.2L6.8 8.4C7.7 10.3 9.2 11.8 11.1 12.7L12.3 10.8L16 12.3V15.3C16 16.1 15.3 16.8 14.5 16.8C8.4 16.4 3.6 11.6 3.2 5.5C3.2 4.4 3.6 3.5 4.2 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.65"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -102,118 +140,70 @@ export default function Navbar() {
   };
 
   const handleProductsMouseEnter = () => {
-    if (closeTimerRef.current) {
-      window.clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
+    clearHoverTimers();
     setMaterialsOpen(false);
     setQualityOpen(false);
     setCertificatesOpen(false);
-    if (!productsOpen && !openTimerRef.current) {
-      openTimerRef.current = window.setTimeout(() => {
-        setProductsOpen(true);
-        openTimerRef.current = null;
-      }, 45);
-    }
+    setProductsOpen(true);
   };
 
   const handleProductsMouseLeave = () => {
-    if (openTimerRef.current) {
-      window.clearTimeout(openTimerRef.current);
-      openTimerRef.current = null;
-    }
     if (!closeTimerRef.current) {
       closeTimerRef.current = window.setTimeout(() => {
         setProductsOpen(false);
         closeTimerRef.current = null;
-      }, 135);
+      }, 145);
     }
   };
 
   const handleMaterialsMouseEnter = () => {
-    if (materialCloseTimerRef.current) {
-      window.clearTimeout(materialCloseTimerRef.current);
-      materialCloseTimerRef.current = null;
-    }
+    clearHoverTimers();
     setProductsOpen(false);
     setQualityOpen(false);
     setCertificatesOpen(false);
-    if (!materialsOpen && !materialOpenTimerRef.current) {
-      materialOpenTimerRef.current = window.setTimeout(() => {
-        setMaterialsOpen(true);
-        materialOpenTimerRef.current = null;
-      }, 45);
-    }
+    setMaterialsOpen(true);
   };
 
   const handleMaterialsMouseLeave = () => {
-    if (materialOpenTimerRef.current) {
-      window.clearTimeout(materialOpenTimerRef.current);
-      materialOpenTimerRef.current = null;
-    }
     if (!materialCloseTimerRef.current) {
       materialCloseTimerRef.current = window.setTimeout(() => {
         setMaterialsOpen(false);
         materialCloseTimerRef.current = null;
-      }, 135);
+      }, 145);
     }
   };
 
   const handleQualityMouseEnter = () => {
-    if (qualityCloseTimerRef.current) {
-      window.clearTimeout(qualityCloseTimerRef.current);
-      qualityCloseTimerRef.current = null;
-    }
+    clearHoverTimers();
     setProductsOpen(false);
     setMaterialsOpen(false);
     setCertificatesOpen(false);
-    if (!qualityOpen && !qualityOpenTimerRef.current) {
-      qualityOpenTimerRef.current = window.setTimeout(() => {
-        setQualityOpen(true);
-        qualityOpenTimerRef.current = null;
-      }, 45);
-    }
+    setQualityOpen(true);
   };
 
   const handleQualityMouseLeave = () => {
-    if (qualityOpenTimerRef.current) {
-      window.clearTimeout(qualityOpenTimerRef.current);
-      qualityOpenTimerRef.current = null;
-    }
     if (!qualityCloseTimerRef.current) {
       qualityCloseTimerRef.current = window.setTimeout(() => {
         setQualityOpen(false);
         qualityCloseTimerRef.current = null;
-      }, 135);
+      }, 145);
     }
   };
 
   const handleCertificatesMouseEnter = () => {
-    if (certCloseTimerRef.current) {
-      window.clearTimeout(certCloseTimerRef.current);
-      certCloseTimerRef.current = null;
-    }
+    clearHoverTimers();
     setProductsOpen(false);
     setMaterialsOpen(false);
     setQualityOpen(false);
-    if (!certificatesOpen && !certOpenTimerRef.current) {
-      certOpenTimerRef.current = window.setTimeout(() => {
-        setCertificatesOpen(true);
-        certOpenTimerRef.current = null;
-      }, 45);
-    }
+    setCertificatesOpen(true);
   };
 
   const handleCertificatesMouseLeave = () => {
-    if (certOpenTimerRef.current) {
-      window.clearTimeout(certOpenTimerRef.current);
-      certOpenTimerRef.current = null;
-    }
     if (!certCloseTimerRef.current) {
       certCloseTimerRef.current = window.setTimeout(() => {
         setCertificatesOpen(false);
         certCloseTimerRef.current = null;
-      }, 135);
+      }, 145);
     }
   };
 
@@ -370,8 +360,46 @@ export default function Navbar() {
       ref={headerRef}
       className="sticky top-0 z-50 w-full bg-white border-b-[3px] border-b-[#E31837] shadow-[0_2px_10px_rgba(17,17,17,0.06)]"
     >
-      {/* Inner overflow-x-clip keeps the full-bleed red zone clipped without clipping the mobile menu */}
-      <div className="relative w-full overflow-x-clip">
+      {/* Slim Top Contact Information Bar */}
+      <div className="w-full bg-[#111111] border-b border-white/10 text-white">
+        <div className="mx-auto max-w-[1540px] px-4 sm:px-6 lg:px-4 xl:px-7 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-1 font-body text-[12px] sm:text-[13px] font-medium">
+            {COMPANY_INFO.emails.map((email) => (
+              <a
+                key={email.label}
+                href={email.href}
+                className="inline-flex items-center gap-1.5 text-white/95 transition-colors duration-150 hover:text-[#E31837] focus-visible:outline-none focus-visible:underline"
+              >
+                <MailIcon className="h-3.5 w-3.5 shrink-0 text-[#E31837]" />
+                <span>{email.label}</span>
+              </a>
+            ))}
+
+            <span
+              aria-hidden="true"
+              className="hidden sm:inline-block h-3.5 w-[1px] bg-white/20"
+            />
+
+            {COMPANY_INFO.phones.map((phone) => (
+              <a
+                key={phone.label}
+                href={phone.href}
+                className="inline-flex items-center gap-1.5 text-white/95 transition-colors duration-150 hover:text-[#E31837] focus-visible:outline-none focus-visible:underline"
+              >
+                <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-[#E31837]" />
+                <span>{phone.label}</span>
+              </a>
+            ))}
+          </div>
+
+          <span className="hidden md:inline-block font-nav text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75">
+            {COMPANY_INFO.tagline}
+          </span>
+        </div>
+      </div>
+
+      {/* Navbar container (no overflow-x-clip here so desktop dropdowns are never clipped) */}
+      <div className="relative w-full">
         <div className="mx-auto max-w-[1540px] px-4 sm:px-6 lg:px-4 xl:px-7">
           <div className="flex h-[80px] sm:h-[88px] lg:h-[96px] xl:h-[106px] desktop:h-[112px] items-center">
             {/* LEFT SECTION: Pure White Logo Area */}
@@ -395,8 +423,10 @@ export default function Navbar() {
               {/* Full-height diagonal red background extending to the extreme right edge */}
               <div
                 aria-hidden="true"
-                className="rs-navbar-red-split pointer-events-none absolute inset-y-0 left-0 -right-[50vw] bg-royal-red -z-10"
-              />
+                className="pointer-events-none absolute inset-y-0 left-0 -right-[50vw] overflow-x-clip -z-10"
+              >
+                <div className="rs-navbar-red-split h-full w-full bg-royal-red" />
+              </div>
 
               {/* Desktop Navigation Links */}
               <nav
@@ -481,15 +511,15 @@ export default function Navbar() {
                                 : 'opacity-0 -translate-y-1.5 scale-[0.985] pointer-events-none invisible'
                             }`}
                           >
-                            <div className="w-[540px] xl:w-[590px] max-w-[calc(100vw-2rem)] rounded-[6px] bg-white border border-[#E2E6EA] border-t-[3px] border-t-[#E31837] shadow-[0_20px_44px_-12px_rgba(17,17,17,0.18),0_4px_12px_-4px_rgba(17,17,17,0.06)] overflow-hidden">
+                            <div className="w-[540px] xl:w-[590px] max-w-[calc(100vw-2rem)] rounded-[6px] bg-[#E31837] border border-[#B90B21] border-t-[3px] border-t-white shadow-[0_20px_44px_-12px_rgba(17,17,17,0.32),0_4px_12px_-4px_rgba(17,17,17,0.16)] overflow-hidden">
                               <div className="p-4 xl:p-5 grid grid-cols-2">
                                 {PRODUCT_DROPDOWN_COLUMNS.map((column, colIdx) => (
                                   <ul
                                     key={colIdx}
-                                    className={`divide-y divide-[#F1F3F5] ${
+                                    className={`divide-y divide-white/15 ${
                                       colIdx === 0
                                         ? 'pr-4 xl:pr-5'
-                                        : 'border-l border-[#EAEEF2] pl-4 xl:pl-5'
+                                        : 'border-l border-white/20 pl-4 xl:pl-5'
                                     }`}
                                   >
                                     {column.map((product) => (
@@ -498,7 +528,7 @@ export default function Navbar() {
                                           href={product.href}
                                           tabIndex={productsOpen ? 0 : -1}
                                           onClick={(event) => handleLinkSelect(product.href, event)}
-                                          className="group/prod flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] xl:text-[13.5px] uppercase tracking-[0.06em] text-[#23292F] whitespace-nowrap transition-all duration-150 ease-out hover:bg-[#FFF5F6] hover:text-[#E31837] hover:border-l-[#E31837] focus-visible:outline-none focus-visible:bg-[#FFF5F6] focus-visible:text-[#E31837] focus-visible:border-l-[#E31837]"
+                                          className="group/prod flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] xl:text-[13.5px] uppercase tracking-[0.06em] text-white/95 whitespace-nowrap transition-all duration-150 ease-out hover:bg-white hover:text-[#E31837] hover:border-l-white focus-visible:outline-none focus-visible:bg-white focus-visible:text-[#E31837] focus-visible:border-l-white"
                                         >
                                           <span className="transition-transform duration-150 ease-out group-hover/prod:translate-x-[3px] group-focus-visible/prod:translate-x-[3px]">
                                             {product.label}
@@ -589,16 +619,16 @@ export default function Navbar() {
                                 : 'opacity-0 -translate-y-1.5 scale-[0.985] pointer-events-none invisible'
                             }`}
                           >
-                            <div className="w-[340px] xl:w-[375px] max-w-[calc(100vw-2rem)] rounded-[6px] bg-white border border-[#E2E6EA] border-t-[3px] border-t-[#E31837] shadow-[0_20px_44px_-12px_rgba(17,17,17,0.18),0_4px_12px_-4px_rgba(17,17,17,0.06)] overflow-hidden">
+                            <div className="w-[340px] xl:w-[375px] max-w-[calc(100vw-2rem)] rounded-[6px] bg-[#E31837] border border-[#B90B21] border-t-[3px] border-t-white shadow-[0_20px_44px_-12px_rgba(17,17,17,0.32),0_4px_12px_-4px_rgba(17,17,17,0.16)] overflow-hidden">
                               <div className="p-3.5 xl:p-4">
-                                <ul className="divide-y divide-[#F1F3F5]">
+                                <ul className="divide-y divide-white/15">
                                   {MATERIAL_DROPDOWN_ITEMS.map((material) => (
                                     <li key={material.slug}>
                                       <a
                                         href={material.href}
                                         tabIndex={materialsOpen ? 0 : -1}
                                         onClick={(event) => handleLinkSelect(material.href, event)}
-                                        className="group/mat flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] xl:text-[13.5px] tracking-[0.02em] text-[#23292F] whitespace-nowrap transition-all duration-150 ease-out hover:bg-[#FFF5F6] hover:text-[#E31837] hover:border-l-[#E31837] focus-visible:outline-none focus-visible:bg-[#FFF5F6] focus-visible:text-[#E31837] focus-visible:border-l-[#E31837]"
+                                        className="group/mat flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] xl:text-[13.5px] tracking-[0.02em] text-white/95 whitespace-nowrap transition-all duration-150 ease-out hover:bg-white hover:text-[#E31837] hover:border-l-white focus-visible:outline-none focus-visible:bg-white focus-visible:text-[#E31837] focus-visible:border-l-white"
                                       >
                                         <span className="transition-transform duration-150 ease-out group-hover/mat:translate-x-[3px] group-focus-visible/mat:translate-x-[3px]">
                                           {material.label}
@@ -767,16 +797,16 @@ export default function Navbar() {
                                 : 'opacity-0 -translate-y-1.5 scale-[0.985] pointer-events-none invisible'
                             }`}
                           >
-                            <div className="w-[310px] xl:w-[340px] max-w-[calc(100vw-2rem)] rounded-[6px] bg-white border border-[#E2E6EA] border-t-[3px] border-t-[#E31837] shadow-[0_20px_44px_-12px_rgba(17,17,17,0.18),0_4px_12px_-4px_rgba(17,17,17,0.06)] overflow-hidden">
+                            <div className="w-[310px] xl:w-[340px] max-w-[calc(100vw-2rem)] rounded-[6px] bg-[#E31837] border border-[#B90B21] border-t-[3px] border-t-white shadow-[0_20px_44px_-12px_rgba(17,17,17,0.32),0_4px_12px_-4px_rgba(17,17,17,0.16)] overflow-hidden">
                               <div className="p-3.5 xl:p-4">
-                                <ul className="divide-y divide-[#F1F3F5]">
+                                <ul className="divide-y divide-white/15">
                                   {CERTIFICATE_DROPDOWN_ITEMS.map((cert) => (
                                     <li key={cert.slug}>
                                       <a
                                         href={cert.href}
                                         tabIndex={certificatesOpen ? 0 : -1}
                                         onClick={(event) => handleLinkSelect(cert.href, event)}
-                                        className="group/cert flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] xl:text-[13.5px] tracking-[0.02em] text-[#23292F] whitespace-nowrap transition-all duration-150 ease-out hover:bg-[#FFF5F6] hover:text-[#E31837] hover:border-l-[#E31837] focus-visible:outline-none focus-visible:bg-[#FFF5F6] focus-visible:text-[#E31837] focus-visible:border-l-[#E31837]"
+                                        className="group/cert flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] xl:text-[13.5px] tracking-[0.02em] text-white/95 whitespace-nowrap transition-all duration-150 ease-out hover:bg-white hover:text-[#E31837] hover:border-l-white focus-visible:outline-none focus-visible:bg-white focus-visible:text-[#E31837] focus-visible:border-l-white"
                                       >
                                         <span className="transition-transform duration-150 ease-out group-hover/cert:translate-x-[3px] group-focus-visible/cert:translate-x-[3px]">
                                           {cert.label}
@@ -930,14 +960,14 @@ export default function Navbar() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="mt-2 mb-3 rounded-[6px] bg-white border border-[#E2E6EA] border-t-[3px] border-t-[#111111] p-2.5 shadow-sm">
+                        <div className="mt-2 mb-3 rounded-[6px] bg-[#C80D25] border border-white/20 p-2.5 shadow-sm">
                           <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4">
                             {PRODUCT_DROPDOWN_COLUMNS.map((column, colIdx) => (
                               <ul
                                 key={colIdx}
-                                className={`divide-y divide-[#F1F3F5] ${
+                                className={`divide-y divide-white/15 ${
                                   colIdx === 1
-                                    ? 'border-t border-[#EAEEF2] sm:border-t-0 sm:border-l sm:pl-4'
+                                    ? 'border-t border-white/20 sm:border-t-0 sm:border-l sm:pl-4'
                                     : ''
                                 }`}
                               >
@@ -947,7 +977,7 @@ export default function Navbar() {
                                       href={product.href}
                                       tabIndex={mobileMenuOpen && mobileProductsOpen ? 0 : -1}
                                       onClick={(event) => handleLinkSelect(product.href, event)}
-                                      className="flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] uppercase tracking-[0.06em] text-[#23292F] transition-colors duration-150 hover:bg-[#FFF5F6] hover:text-[#E31837] hover:border-l-[#E31837] focus-visible:outline-none focus-visible:bg-[#FFF5F6] focus-visible:text-[#E31837]"
+                                      className="flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] uppercase tracking-[0.06em] text-white/95 transition-colors duration-150 hover:bg-white hover:text-[#E31837] hover:border-l-white focus-visible:outline-none focus-visible:bg-white focus-visible:text-[#E31837]"
                                     >
                                       {product.label}
                                     </a>
@@ -993,15 +1023,15 @@ export default function Navbar() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="mt-2 mb-3 rounded-[6px] bg-white border border-[#E2E6EA] border-t-[3px] border-t-[#111111] p-2.5 shadow-sm">
-                          <ul className="divide-y divide-[#F1F3F5]">
+                        <div className="mt-2 mb-3 rounded-[6px] bg-[#C80D25] border border-white/20 p-2.5 shadow-sm">
+                          <ul className="divide-y divide-white/15">
                             {MATERIAL_DROPDOWN_ITEMS.map((material) => (
                               <li key={material.slug}>
                                 <a
                                   href={material.href}
                                   tabIndex={mobileMenuOpen && mobileMaterialsOpen ? 0 : -1}
                                   onClick={(event) => handleLinkSelect(material.href, event)}
-                                  className="flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] tracking-[0.02em] text-[#23292F] transition-colors duration-150 hover:bg-[#FFF5F6] hover:text-[#E31837] hover:border-l-[#E31837] focus-visible:outline-none focus-visible:bg-[#FFF5F6] focus-visible:text-[#E31837]"
+                                  className="flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] tracking-[0.02em] text-white/95 transition-colors duration-150 hover:bg-white hover:text-[#E31837] hover:border-l-white focus-visible:outline-none focus-visible:bg-white focus-visible:text-[#E31837]"
                                 >
                                   {material.label}
                                 </a>
@@ -1097,15 +1127,15 @@ export default function Navbar() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="mt-2 mb-3 rounded-[6px] bg-white border border-[#E2E6EA] border-t-[3px] border-t-[#111111] p-2.5 shadow-sm">
-                          <ul className="divide-y divide-[#F1F3F5]">
+                        <div className="mt-2 mb-3 rounded-[6px] bg-[#C80D25] border border-white/20 p-2.5 shadow-sm">
+                          <ul className="divide-y divide-white/15">
                             {CERTIFICATE_DROPDOWN_ITEMS.map((cert) => (
                               <li key={cert.slug}>
                                 <a
                                   href={cert.href}
                                   tabIndex={mobileMenuOpen && mobileCertificatesOpen ? 0 : -1}
                                   onClick={(event) => handleLinkSelect(cert.href, event)}
-                                  className="flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] tracking-[0.02em] text-[#23292F] transition-colors duration-150 hover:bg-[#FFF5F6] hover:text-[#E31837] hover:border-l-[#E31837] focus-visible:outline-none focus-visible:bg-[#FFF5F6] focus-visible:text-[#E31837]"
+                                  className="flex items-center w-full py-2.5 px-3 rounded-[4px] border-l-[2.5px] border-l-transparent font-nav font-semibold text-[13px] tracking-[0.02em] text-white/95 transition-colors duration-150 hover:bg-white hover:text-[#E31837] hover:border-l-white focus-visible:outline-none focus-visible:bg-white focus-visible:text-[#E31837]"
                                 >
                                   {cert.label}
                                 </a>

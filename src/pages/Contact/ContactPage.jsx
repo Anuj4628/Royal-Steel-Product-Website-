@@ -37,7 +37,7 @@ const SUPPORT_CARDS = [
     inquiryType: 'Technical Specifications',
     title: 'Technical Specifications',
     description:
-      'Clarify ASTM, ASME, DIN, or EN dimensional and material standards suited for your project or piping system.',
+      'Clarify ASTM, ASME, DIN, or EN dimensional and maal standards suited for your project or piping system.',
     actionLabel: 'Ask Technical Team',
   },
   {
@@ -161,14 +161,13 @@ export default function ContactPage() {
     ? `${COMPANY_INFO.whatsapp.href}?text=${encodeURIComponent(summaryText)}`
     : COMPANY_INFO.whatsapp.href;
   const emailSubject = submittedValues
-    ? `${submittedValues.inquiryType || 'Business Inquiry'}${
-        submittedValues.product ? ` – ${submittedValues.product}` : ''
-      } | ${submittedValues.fullName.trim()}`
+    ? `${submittedValues.inquiryType || 'Business Inquiry'}${submittedValues.product ? ` – ${submittedValues.product}` : ''
+    } | ${submittedValues.fullName.trim()}`
     : 'Business Inquiry – Royal Steel';
   const mailtoUrl = submittedValues
     ? `${COMPANY_INFO.emails[0].href}?subject=${encodeURIComponent(
-        emailSubject
-      )}&body=${encodeURIComponent(summaryText)}`
+      emailSubject
+    )}&body=${encodeURIComponent(summaryText)}`
     : COMPANY_INFO.emails[0].href;
 
   return (
