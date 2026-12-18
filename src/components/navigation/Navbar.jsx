@@ -408,12 +408,12 @@ export default function Navbar() {
                 href="#home"
                 onClick={(event) => handleLinkSelect('#home', event)}
                 aria-label="Royal Steel — Home"
-                className="shrink-0 h-full w-[200px] min-[400px]:w-[248px] sm:w-[288px] lg:w-[244px] xl:w-[336px] desktop:w-[376px] overflow-hidden inline-flex items-center justify-start rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-red focus-visible:ring-inset"
+                className="shrink-0 h-full w-[230px] min-[400px]:w-[280px] sm:w-[325px] lg:w-[280px] xl:w-[380px] desktop:w-[430px] overflow-hidden inline-flex items-center justify-start rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-red focus-visible:ring-inset"
               >
                 <img
                   src={royalSteelLogo}
                   alt="Royal Steel — An ISO 9001:2015 Certified Company"
-                  className="rs-logo-crisp h-[68px] min-[400px]:h-[84px] sm:h-[96px] lg:h-[82px] xl:h-[112px] desktop:h-[125px] w-auto max-w-none object-contain select-none"
+                  className="rs-logo-crisp h-[78px] min-[400px]:h-[94px] sm:h-[108px] lg:h-[96px] xl:h-[128px] desktop:h-[144px] w-auto max-w-none object-contain select-none"
                 />
               </a>
             </div>
