@@ -26,7 +26,7 @@ export const HERO_SLIDES = [
     specTag: 'SEAMLESS & WELDED · ASTM / ASME',
     gradesTag: 'SS 304 / 316L · Duplex · Nickel Alloys',
     primaryCta: { label: 'Explore Products', href: '#product' },
-    secondaryCta: { label: 'Get a Quote', href: '#get-quote' },
+    secondaryCta: { label: 'Get a Quote', href: '/contact#contact-inquiry-form' },
   },
   {
     id: 'industrial-flanges',
@@ -43,7 +43,7 @@ export const HERO_SLIDES = [
     specTag: 'WELD NECK · BLIND · SLIP-ON · ANSI / DIN',
     gradesTag: 'Class 150 to 2500 · Forged Precision',
     primaryCta: { label: 'Explore Products', href: '#product' },
-    secondaryCta: { label: 'Get a Quote', href: '#get-quote' },
+    secondaryCta: { label: 'Get a Quote', href: '/contact#contact-inquiry-form' },
   },
   {
     id: 'industrial-fasteners',
@@ -60,7 +60,7 @@ export const HERO_SLIDES = [
     specTag: 'HEX BOLTS · STUDS · NUTS · WASHERS',
     gradesTag: 'High Tensile · Corrosion-Resistant Alloys',
     primaryCta: { label: 'Explore Products', href: '#product' },
-    secondaryCta: { label: 'Get a Quote', href: '#get-quote' },
+    secondaryCta: { label: 'Get a Quote', href: '/contact#contact-inquiry-form' },
   },
   {
     id: 'buttweld-fittings',
@@ -77,7 +77,7 @@ export const HERO_SLIDES = [
     specTag: 'ELBOWS · TEES · REDUCERS · END CAPS',
     gradesTag: 'Seamless & Welded · ASME B16.9',
     primaryCta: { label: 'Explore Products', href: '#product' },
-    secondaryCta: { label: 'Get a Quote', href: '#get-quote' },
+    secondaryCta: { label: 'Get a Quote', href: '/contact#contact-inquiry-form' },
   },
 ];
 

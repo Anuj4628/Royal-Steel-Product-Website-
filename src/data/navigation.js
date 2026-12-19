@@ -152,5 +152,5 @@ export const NAV_LINKS = [
 
 export const NAV_CTA = {
   label: 'Get Quote',
-  href: '#get-quote',
+  href: '/contact#contact-inquiry-form',
 };

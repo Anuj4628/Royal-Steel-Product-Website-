@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { COMPANY_INFO } from '../../data/company';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { getGsapWithScrollTrigger } from '../../utils/gsapConfig';
+import { navigateTo } from '../../utils/router';
 
 /**
  * Clean White Call To Action section featuring bold Charcoal & Royal Red typography,
@@ -129,7 +130,11 @@ export default function CTASection() {
           <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-4">
             <a
               data-cta-btn
-              href={`mailto:${COMPANY_INFO.emails[0].label}?subject=Quote%20Request%20-%20Royal%20Steel`}
+              href="/contact#contact-inquiry-form"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateTo('/contact#contact-inquiry-form');
+              }}
               className="inline-flex items-center justify-center gap-2.5 rounded-[4px] bg-royal-red border-b-[3px] border-b-royal-red-edge px-7 sm:px-8 py-3.5 sm:py-4 font-body text-[16px] font-semibold tracking-[0.01em] text-white transition-all duration-200 hover:bg-royal-red-hover hover:-translate-y-0.5 active:bg-royal-red-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-red focus-visible:ring-offset-2 group"
             >
               <span>Get a Quote</span>

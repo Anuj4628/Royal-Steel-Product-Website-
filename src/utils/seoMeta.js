@@ -14,6 +14,17 @@ function upsertMetaDescription(content) {
   meta.setAttribute('content', content);
 }
 
+function upsertMetaKeywords(content) {
+  if (!content) return;
+  let meta = document.querySelector('meta[name="keywords"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'keywords');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', content);
+}
+
 function upsertCanonicalLink(url) {
   let link = document.querySelector('link[rel="canonical"]');
   if (!link) {
@@ -54,7 +65,7 @@ function upsertBreadcrumbJsonLd(items) {
   script.textContent = JSON.stringify(schema);
 }
 
-export function applySeoMetadata({ title, description, canonicalPath, breadcrumbs }) {
+export function applySeoMetadata({ title, description, keywords, canonicalPath, breadcrumbs }) {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
   const origin = window.location.origin;
@@ -62,6 +73,9 @@ export function applySeoMetadata({ title, description, canonicalPath, breadcrumb
 
   document.title = title;
   upsertMetaDescription(description);
+  if (keywords) {
+    upsertMetaKeywords(keywords);
+  }
   upsertCanonicalLink(canonicalUrl);
   upsertBreadcrumbJsonLd(
     breadcrumbs?.map((b) => ({

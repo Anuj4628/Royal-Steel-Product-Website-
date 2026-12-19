@@ -339,7 +339,7 @@ export default function Navbar() {
       return;
     }
 
-    if (href === '/contact') {
+    if (href === '/contact' || href.startsWith('/contact#')) {
       setActiveHref('/contact');
       navigateTo(href);
       return;

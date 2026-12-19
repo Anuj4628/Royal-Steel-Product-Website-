@@ -164,11 +164,13 @@ export default function ContactPage() {
     ? `${submittedValues.inquiryType || 'Business Inquiry'}${submittedValues.product ? ` – ${submittedValues.product}` : ''
     } | ${submittedValues.fullName.trim()}`
     : 'Business Inquiry – Royal Steel';
-  const mailtoUrl = submittedValues
-    ? `${COMPANY_INFO.emails[0].href}?subject=${encodeURIComponent(
-      emailSubject
-    )}&body=${encodeURIComponent(summaryText)}`
-    : COMPANY_INFO.emails[0].href;
+  const gmailComposeUrl = submittedValues
+    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        COMPANY_INFO.emails[0].label
+      )}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(summaryText)}`
+    : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        COMPANY_INFO.emails[0].label
+      )}`;
 
   return (
     <main id="contact-page" className="w-full bg-white">
@@ -645,7 +647,9 @@ export default function ContactPage() {
                     </a>
 
                     <a
-                      href={mailtoUrl}
+                      href={gmailComposeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex-1 inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#E31837] px-5 py-3 font-nav text-[13px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#B90B21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E31837] focus-visible:ring-offset-2"
                     >
                       <span>Send via Email / Gmail</span>

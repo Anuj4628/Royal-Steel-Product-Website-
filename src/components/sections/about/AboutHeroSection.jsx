@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ABOUT_HERO } from '../../../data/about';
 import { COMPANY_INFO } from '../../../data/company';
+import { navigateTo } from '../../../utils/router';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { getGsapWithScrollTrigger } from '../../../utils/gsapConfig';
 
@@ -113,7 +114,11 @@ export default function AboutHeroSection() {
               </a>
 
               <a
-                href="#get-quote"
+                href="/contact#contact-inquiry-form"
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateTo('/contact#contact-inquiry-form');
+                }}
                 className="inline-flex items-center rounded-full border border-white/40 bg-transparent px-7 py-3.5 font-body text-[15px] font-semibold text-white transition-all duration-200 hover:bg-white hover:text-royal-black hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1D2228]"
               >
                 Request a Quote
